@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REACH — Your health, your pace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root { --bg:#10111a; --panel:#171923; --panel-2:#1d202c; --line:#2a2d3b; --muted:#9499ad; --text:#f5f4fa; --mint:#74e1cf; --blue:#78a8ff; --violet:#bd8cff; --coral:#ffac78; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:Manrope, sans-serif; }
+    button { font:inherit; cursor:pointer; }
+    .app { display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+    .sidebar { padding:30px 20px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:32px; }
+    .brand { display:flex; align-items:center; gap:11px; font-size:22px; font-weight:800; letter-spacing:-1px; }
+    .brand-mark { width:32px; height:32px; border-radius:11px; display:grid; place-items:center; background:var(--mint); color:#0a3130; font-size:18px; }
+    .tagline { margin:-24px 0 4px 43px; color:var(--muted); font-size:11px; }
+    nav { display:grid; gap:8px; }
+    .nav-item { color:var(--muted); text-decoration:none; padding:12px 13px; border-radius:11px; display:flex; align-items:center; gap:11px; font-size:14px; font-weight:600; }
+    .nav-item.active, .nav-item:hover { background:#242734; color:var(--text); }
+    .nav-icon { width:18px; text-align:center; }
+
+    #logoutBtn{
+      margin-top:15px;
+      width:100%;
+      border:none;
+      border-radius:10px;
+      padding:12px;
+      background:#ff6d6d;
+      color:white;
+      font-weight:700;
+    }
+
+    .goal { margin-top:auto; padding:17px; background:linear-gradient(145deg,#252737,#1c1e29); border:1px solid #313545; border-radius:16px; }
+    .eyebrow, .date, .card-label { color:var(--muted); font:500 11px 'DM Mono', monospace; letter-spacing:.09em; text-transform:uppercase; }
+    .goal h3 { margin:10px 0 6px; font-size:15px; }
+    .goal p{ margin:0 0 14px; color:#b9bed0; font-size:12px; line-height:1.5; }
+    .progress { height:7px; background:#333647; border-radius:999px; overflow:hidden; }
+    .progress span{display:block;height:100%;width:68%;background:var(--mint);}
+    .goal-foot { display:flex; justify-content:space-between; margin-top:10px; font-size:11px; color:var(--mint); }
+
+    .main { max-width:1160px; width:100%; margin:0 auto; padding:31px 44px 55px; }
+
+    .topbar { display:flex; justify-content:flex-end; align-items:center; gap:16px; margin-bottom:38px; }
+
+    .avatar{
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      background:#2b3040;
+      position:relative;
+      border:1px solid #41485c;
+    }
+
+    .bell{
+      background:transparent;
+      border:0;
+      color:#b4bacb;
+      font-size:20px;
+    }
+
+    .ad{
+      min-height:93px;
+      border:1px solid #272b3b;
+      border-radius:16px;
+      padding:20px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      background:linear-gradient(110deg,#121520,#10111a);
+      margin-bottom:34px;
+    }
+
+    .date { margin-bottom:10px; }
+
+    .welcome{
+      margin:0;
+      font-size:44px;
+      line-height:1.08;
+      letter-spacing:-2.4px;
+    }
+
+    .welcome span{
+      color:var(--mint);
+    }
+
+    .subtitle{
+      margin:10px 0 31px;
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:15px;
+    }
+
+    .card{
+      min-height:151px;
+      padding:22px 20px;
+      border:1px solid var(--line);
+      background:var(--panel);
+      border-radius:15px;
+      position:relative;
+    }
+
+    .card-icon{
+      position:absolute;
+      top:20px;
+      right:20px;
+      width:31px;
+      height:31px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      background:#20313b;
+    }
+
+    .metric{
+      margin-top:25px;
+      font-size:30px;
+      font-weight:800;
+    }
+
+    .unit{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .delta{
+      margin-top:8px;
+      color:var(--mint);
+      font-size:11px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+
+<div>
+
+<div class="brand">
+<span class="brand-mark">↗</span>
+REACH
+</div>
+
+<p class="tagline">Your health, your pace</p>
+
+</div>
+
+<nav>
+
+<a class="nav-item active" href="#home">
+<span class="nav-icon">⌂</span>
+Home
+</a>
+
+<a class="nav-item" href="progress.html">
+<span class="nav-icon">◔</span>
+Progress
+</a>
+
+<a class="nav-item" href="meals.html">
+<span class="nav-icon">◉</span>
+Meals
+</a>
+
+<a class="nav-item" href="products.html">
+<span class="nav-icon">◈</span>
+Shop
+</a>
+
+<a class="nav-item" href="activity.html">
+<span class="nav-icon">⌁</span>
+Activity
+</a>
+
+<a class="nav-item" href="support.html">
+<span class="nav-icon">♡</span>
+You're Not Alone
+</a>
+
+</nav>
+
+<button id="logoutBtn">
+Log Out
+</button>
+
+<div class="goal">
+
+<div class="eyebrow">Monthly goal</div>
+
+<h3>Feel strong, every day</h3>
+
+<p>You've got this — one kind choice at a time.</p>
+
+<div class="progress">
+<span></span>
+</div>
+
+<div class="goal-foot">
+<span>0% complete</span>
+<span>✦</span>
+</div>
+
+</div>
+
+</aside>
+
+<main class="main" id="home">
+
+<div class="topbar">
+
+<button class="bell">⌁</button>
+
+</div>
+
+<section class="ad">
+
+<div>
+
+<small>AD · WEARABLES</small>
+
+<strong>Know Your Body. Every Day.</strong>
+
+<p>Continuous health monitoring — strain, recovery, sleep.</p>
+
+</div>
+
+<button>Try Free for 30 Days ↗</button>
+
+</section>
+
+<div class="date">august</div>
+
+<h1 class="welcome">
+Good morning,
+<span id="welcomeName">User</span> 👋
+</h1>
+
+<p class="subtitle">
+You're doing great — just 0≤ lbs away from your goal.
+Every day counts!
+</p>
+
+<section class="stats">
+
+<article class="card">
+
+<div class="card-label">Current weight</div>
+
+<div class="metric">
+<span id="weight">0</span>
+<span class="unit">lbs</span>
+</div>
+
+<div class="delta">
+↓ 0≥ lbs this month 🎉
+</div>
+
+</article>
+
+<article class="card">
+
+<div class="card-label">Calories today</div>
+
+<div class="metric">
+<span id="calories">0</span>
+<span class="unit">kcal</span>
+</div>
+
+<div class="delta">
+0≥ kcal left for today
+</div>
+
+</article>
+
+<article class="card">
+
+<div class="card-label">Steps today</div>
+
+<div class="metric">
+<span id="steps">0</span>
+<span class="unit">steps</span>
+</div>
+
+<div class="delta">
+Almost at your daily goal!
+</div>
+
+</article>
+
+<article class="card">
+
+<div class="card-label">Active minutes</div>
+
+<div class="metric">
+0≥
+<span class="unit">min</span>
+</div>
+
+<div class="delta">
+Just 0≥ more minutes to go
+</div>
+
+</article>
+
+</section>
+      <div class="section-head" id="activity"><div><h2>Your movement</h2><p>Celebrate every move you make.</p></div><button class="link">View activity →</button></div>
+      <section class="lower"><article class="activity"><div class="card-label">This week</div><div class="activity-bars"><i class="bar" style="height:44%"></i><i class="bar" style="height:67%"></i><i class="bar" style="height:52%"></i><i class="bar" style="height:81%"></i><i class="bar" style="height:63%"></i><i class="bar" style="height:96%"></i><i class="bar" style="height:72%"></i></div></article><article class="workout"><div class="card-label">A little nudge</div><h3>Home workout</h3><p>Start wherever you are. A gentle 12-minute session is waiting for you.</p><button>That’s all it takes →</button></article></section>
+     
+      <script type="module" src="js/firebase-config.js"></script>
+      <script type="module" src="js/auth-guard.js"></script>
+      <script type="module" src="js/logout.js"></script>
+      <script type="module" src="js/dashboard.js"></script>
+    </main>
+  </div>
+</body>
+</html>

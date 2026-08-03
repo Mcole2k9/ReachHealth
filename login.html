@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>REACH Login</title>
+
+<link rel="stylesheet" href="reach.css">
+
+<style>
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.auth-card{
+    width:430px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:35px;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo h1{
+    margin:10px 0 0;
+    font-size:40px;
+}
+
+.logo p{
+    color:var(--muted);
+    margin-top:8px;
+}
+
+.tabs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    margin-bottom:25px;
+    background:#222534;
+    border-radius:12px;
+    padding:4px;
+}
+
+.tabs button{
+    border:none;
+    background:none;
+    color:var(--muted);
+    padding:12px;
+    font-weight:700;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.tabs button.active{
+    background:var(--mint);
+    color:#0b2e2c;
+}
+
+.form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.form.hidden{
+    display:none;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#222534;
+    color:white;
+    font-size:15px;
+}
+
+input:focus{
+    outline:none;
+    border-color:var(--mint);
+}
+
+button.submit{
+    margin-top:10px;
+    border:none;
+    border-radius:12px;
+    background:var(--mint);
+    color:#0b2e2c;
+    padding:15px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.error{
+    color:#ff7c7c;
+    text-align:center;
+    margin-top:15px;
+    min-height:20px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="auth-card">
+
+<div class="logo">
+
+<div class="brand" style="justify-content:center;">
+
+<div class="brand-mark">
+💪
+</div>
+
+REACH
+
+</div>
+
+<p>Fitness. Nutrition. Progress.</p>
+
+</div>
+
+<div class="tabs">
+
+<button id="loginTab" class="active">
+Log In
+</button>
+
+<button id="signupTab">
+Sign Up
+</button>
+
+</div>
+
+<!-- LOGIN -->
+
+<form id="loginForm" class="form">
+
+<input
+type="email"
+id="loginEmail"
+placeholder="Email Address"
+required>
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Password"
+required>
+
+<button class="submit">
+
+Log In
+
+</button>
+
+</form>
+
+<!-- SIGNUP -->
+
+<form id="signupForm" class="form hidden">
+
+<input
+type="text"
+id="firstName"
+placeholder="First Name"
+required>
+
+<input
+type="text"
+id="lastName"
+placeholder="Last Name"
+required>
+
+<input
+type="email"
+id="signupEmail"
+placeholder="Email Address"
+required>
+
+<input
+type="password"
+id="signupPassword"
+placeholder="Password"
+required>
+
+<button class="submit">
+
+Create Account
+
+</button>
+
+</form>
+
+<div
+id="error"
+class="error">
+</div>
+
+</div>
+
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/login-check.js"></script>
+<script type="module" src="js/auth.js"></script>
+
+
+</body>
+</html>
